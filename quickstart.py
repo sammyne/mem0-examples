@@ -25,6 +25,7 @@ embedding_model_name = "sentence-transformers/all-mpnet-base-v2"
 embedding = HuggingFaceEmbeddings(model_name=embedding_model_name)
 
 # https://github.com/mem0ai/mem0/blob/v1.0.0/mem0/configs/vector_stores/langchain.py#L6
+# https://docs.mem0.ai/components/vectordbs/dbs/langchain
 # vector_store = {
 #     "provider": "langchain",
 #     "config": {
@@ -37,6 +38,7 @@ embedding = HuggingFaceEmbeddings(model_name=embedding_model_name)
 # }
 
 # https://github.com/mem0ai/mem0/blob/v1.0.0/mem0/configs/vector_stores/faiss.py#L6
+# https://docs.mem0.ai/components/vectordbs/dbs/faiss
 vector_store = {
     "provider": "faiss",
     "config": {"path": "./data/faiss", "embedding_model_dims": 768},
