@@ -1,14 +1,14 @@
-import dotenv
 import os
-from mem0 import Memory
 
-# from langchain_community.vectorstores import VectorStore
-from langchain_chroma import Chroma
+import dotenv
+
+# from langchain_chroma import Chroma
 from langchain_huggingface import HuggingFaceEmbeddings
+from mem0 import Memory
 
 dotenv.load_dotenv()
 
-# https://github.com/mem0ai/mem0/blob/main/mem0/configs/llms/openai.py#L6
+# https://github.com/mem0ai/mem0/blob/v1.0.0/mem0/configs/llms/openai.py#L6
 llm = {
     "provider": "openai",
     "config": {
@@ -24,24 +24,33 @@ embedding_model_name = "sentence-transformers/all-mpnet-base-v2"
 # model_name='BAAI/bge-small-en-v1.5'
 embedding = HuggingFaceEmbeddings(model_name=embedding_model_name)
 
+# https://github.com/mem0ai/mem0/blob/v1.0.0/mem0/configs/vector_stores/langchain.py#L6
+# vector_store = {
+#     "provider": "langchain",
+#     "config": {
+#         "client": Chroma(
+#             collection_name="mem0",
+#             embedding_function=embedding,
+#             persist_directory="./chroma",  # Where to save data locally, remove if not necessary
+#         )
+#     },
+# }
+
+# https://github.com/mem0ai/mem0/blob/v1.0.0/mem0/configs/vector_stores/faiss.py#L6
 vector_store = {
-    "provider": "langchain",
-    "config": {
-        "client": Chroma(
-            collection_name="mem0",
-            embedding_function=embedding,
-            persist_directory="./chroma",  # Where to save data locally, remove if not necessary
-        )
-    },
+    "provider": "faiss",
+    "config": {"path": "./data/faiss", "embedding_model_dims": 768},
+}
+
+embedder = {
+    "provider": "huggingface",
+    "config": {"model": embedding_model_name},
 }
 
 config = {
     "vector_store": vector_store,
     "llm": llm,
-    "embedder": {
-        "provider": "huggingface",
-        "config": {"model": embedding_model_name},
-    },
+    "embedder": embedder,
 }
 
 m = Memory.from_config(config)
